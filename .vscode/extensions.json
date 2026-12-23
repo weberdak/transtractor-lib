@@ -1,14 +1,14 @@
 {
     "recommendations": [
         "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode",
+        "fill-labs.dependi",
         "charliermarsh.ruff",
+        "esbenp.prettier-vscode",
         "ms-python.vscode-pylance",
         "ms-python.vscode-python-envs",
         "oderwat.indent-rainbow",
         "rust-lang.rust-analyzer",
         "ryanluker.vscode-coverage-gutters",
-        "serayuzgur.crates",
         "streetsidesoftware.code-spell-checker",
         "streetsidesoftware.code-spell-checker-australian-english"
     ]
