@@ -42,7 +42,7 @@ dependencies = []
 [dependency-groups]
 dev = [
     "defusedxml",
-    "maturin>=1.9,<2.0",
+    "maturin>=1.17,<2.0",
     "pip-audit",
     "pip-licenses",
     "pyright",
