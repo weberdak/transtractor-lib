@@ -193,6 +193,7 @@ jobs:
           uv export \
             --format requirements-txt \
             --no-dev \
+            --no-group docs \
             --no-emit-project \
             --all-extras \
             -o requirements-audit.txt
@@ -216,11 +217,17 @@ jobs:
       - name: Scan Python dependencies for licenses
         shell: bash
         run: |
-          PACKAGES=$(grep -oE '^[A-Za-z0-9][A-Za-z0-9._-]*' requirements-audit.txt | sort -u | xargs || true)
-          uv run pip-licenses \
-            --from=mixed \
-            --packages "$PACKAGES" \
-            --format=json > pip-licenses.json || true
+          mapfile -t PACKAGES < <(
+            grep -oE '^[A-Za-z0-9][A-Za-z0-9._-]*' requirements-audit.txt | sort -u
+          )
+          if [ "${#PACKAGES[@]}" -gt 0 ]; then
+            uv run pip-licenses \
+              --from=mixed \
+              --packages "${PACKAGES[@]}" \
+              --format=json > pip-licenses.json || true
+          else
+            printf '[]\n' > pip-licenses.json
+          fi
 
       - name: Render Python license findings
         id: render-pip-licenses
