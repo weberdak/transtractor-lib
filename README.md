@@ -7,7 +7,6 @@
 ![codecov](https://codecov.io/gh/transtractor/transtractor-lib/branch/main/graph/badge.svg)
 ![License](https://img.shields.io/github/license/transtractor/transtractor-lib)
 
-
 ## A Very Good Extractor of Bank Statement PDFs
 
 The Transtractor is a rules-based PDF bank statement parser for extracting transaction data from [supported statements](https://transtractor-lib.readthedocs.io/en/latest/supported_statements.html). It combines a fast Rust parsing engine with Python and WebAssembly bindings, and a [web-based GUI](https://www.transtractor.net/).
@@ -43,6 +42,7 @@ Should only be required for development or parsing statements not yet supported 
 2. **Install uv**: Follow instructions from [Astral](https://docs.astral.sh/uv/getting-started/installation/)
 
 3. **Sync Python environment and compile**: Clone the repository and build
+
    ```shell
    git clone https://github.com/transtractor/transtractor.git
    cd transtractor-lib
@@ -50,6 +50,7 @@ Should only be required for development or parsing statements not yet supported 
    ```
 
 4. **Test the package**: Run Rust and Python unit tests
+
    ```shell
    cargo test
    uv run pytest
@@ -60,6 +61,7 @@ Should only be required for development or parsing statements not yet supported 
 The detailed [documentation](https://transtractor-lib.readthedocs.io/en/latest/) is maintained on Read the Docs, but you can get started with these steps.
 
 1. **Import and initialise the parser**
+
    ```python
    from transtractor import Parser
 
@@ -67,6 +69,7 @@ The detailed [documentation](https://transtractor-lib.readthedocs.io/en/latest/)
    ```
 
 2. **Parse a PDF**: Extract transaction data into a `StatementData` object
+
    ```python
    statement_data = parser.parse('statement.pdf')
    ```
@@ -84,11 +87,13 @@ The detailed [documentation](https://transtractor-lib.readthedocs.io/en/latest/)
    The Rust engine infers missing dates and running balances.
 
 3. **Write to CSV**: All CSV files are written in a fixed format
+
    ```python
    statement_data.to_csv('statement.csv')
    ```
 
    Example output:
+
    ```csv
    date,description,amount,balance,account_number
    2025-01-01,Transaction 1,50000.0,100000.0,1234 5678 9123 4567
@@ -105,8 +110,8 @@ The detailed [documentation](https://transtractor-lib.readthedocs.io/en/latest/)
 
    The `date_index` field is not useful in this context.
 
+4. **Convert PDF to DataFrame**: For analysis with pandas or Polars
 
-3. **Convert PDF to DataFrame**: For analysis with pandas or Polars
    ```python
    import pandas as pd
 
@@ -178,7 +183,7 @@ parser.load('my_config.json')
 statement_data = parser.parse('statement.pdf')
 ```
 
-The Transtractor is still in early development and may not support the parameters or formatting patterns needed to parse your statement. It may be quicker and easier to email a redacted *layout* representation of a statement to weberdk@pm.me.
+The Transtractor is still in early development and may not support the parameters or formatting patterns needed to parse your statement. It may be quicker and easier to email a redacted *layout* representation of a statement to <weberdk@pm.me>.
 
 Layout files can be generate Python by:
 
