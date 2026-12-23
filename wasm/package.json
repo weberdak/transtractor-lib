@@ -29,14 +29,14 @@
     "pack:dry-run": "npm pack --dry-run"
   },
   "devDependencies": {
-    "@types/node": "^26.1.2",
-    "@typescript-eslint/eslint-plugin": "^8.65.0",
-    "@typescript-eslint/parser": "^8.65.0",
-    "@vitest/coverage-v8": "^5.0.2",
-    "eslint": "^10.8.0",
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
     "license-checker": "^25.0.1",
-    "rimraf": "^6.0.1",
+    "rimraf": "^6.1.6",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.2"
+    "vitest": "^5.1.2"
   }
 }
