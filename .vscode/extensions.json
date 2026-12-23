@@ -1,15 +1,16 @@
 {
-    "recommendations": [
-        "dbaeumer.vscode-eslint",
-        "fill-labs.dependi",
-        "charliermarsh.ruff",
-        "esbenp.prettier-vscode",
-        "ms-python.vscode-pylance",
-        "ms-python.vscode-python-envs",
-        "oderwat.indent-rainbow",
-        "rust-lang.rust-analyzer",
-        "ryanluker.vscode-coverage-gutters",
-        "streetsidesoftware.code-spell-checker",
-        "streetsidesoftware.code-spell-checker-australian-english"
-    ]
+  "recommendations": [
+    "davidanson.vscode-markdownlint",
+    "dbaeumer.vscode-eslint",
+    "fill-labs.dependi",
+    "charliermarsh.ruff",
+    "esbenp.prettier-vscode",
+    "ms-python.vscode-pylance",
+    "ms-python.vscode-python-envs",
+    "oderwat.indent-rainbow",
+    "rust-lang.rust-analyzer",
+    "ryanluker.vscode-coverage-gutters",
+    "streetsidesoftware.code-spell-checker",
+    "streetsidesoftware.code-spell-checker-australian-english"
+  ]
 }
