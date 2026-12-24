@@ -14,6 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          config: .markdownlint-cli2.jsonc
+          globs: "**/*.md"
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:

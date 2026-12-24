@@ -38,49 +38,49 @@ New statement support generally consists of a configuration, a redacted spec fix
 
 1. Create and test a JSON configuration using the documented [configuration reference](https://transtractor-lib.readthedocs.io/en/latest/configuration.html):
 
-	```python
-	from transtractor import Parser
+   ```python
+   from transtractor import Parser
 
-	parser = Parser()
-	parser.load("my_config.json")
-	parser.test("path/to/statement/pdfs")
-	```
+   parser = Parser()
+   parser.load("my_config.json")
+   parser.test("path/to/statement/pdfs")
+   ```
 
 2. Convert the configuration into a Rust module under `src/configs/registry/<region>/`. The module filename must match the configuration `key`; register it in the region's `mod.rs`. Register new regions in the `regions` vector in `src/configs/registry/mod.rs`. If the format requires new date or amount formats, add and register them in `src/formats`.
 
-	Rebuild the extension after adding the configuration:
+   Rebuild the extension after adding the configuration:
 
-	```shell
-	uv run maturin develop --release
-	uv sync --locked --group dev
-	```
+   ```shell
+   uv run maturin develop --release
+   uv sync --locked --group dev
+   ```
 
 3. To contribute to the project, at least one representative *spec* file is required. A spec file is a special testing fixture that stores the ordered text and coordinates extracted from a PDF together with the expected parsing result. These files are easy to redact and are a safer alternative to real PDF statements. To create these, first create a *layout* file from a representative PDF statement:
 
-	```python
-	parser.layout("path/to/representative/statement.pdf", "statement_layout.txt")
-	```
+   ```python
+   parser.layout("path/to/representative/statement.pdf", "statement_layout.txt")
+   ```
 
-	Redact your personal information following the instructions on the [website](https://www.transtractor.net/add-support-for-your-statements). Note that you need to enure that the dummy amounts and balances are balanced before creating the spec file. The easiest way to validate this is by the `debug_layout` method:
+   Redact your personal information following the instructions on the [website](https://www.transtractor.net/add-support-for-your-statements). Note that you need to enure that the dummy amounts and balances are balanced before creating the spec file. The easiest way to validate this is by the `debug_layout` method:
 
-	```python
-	parser.debug_layout("statement_layout.txt", "statement_debug.txt")
-	```
+   ```python
+   parser.debug_layout("statement_layout.txt", "statement_debug.txt")
+   ```
 
-	If no errors are encountered, generate the spec file:
+   If no errors are encountered, generate the spec file:
 
-	```python
-	parser.spec_layout(
-		 "statement_layout.txt",
-		 "{bank-code}__{bank-product}__{spec-version}.json",
-	)
-	```
+   ```python
+   parser.spec_layout(
+       "statement_layout.txt",
+       "{bank-code}__{bank-product}__{spec-version}.json",
+   )
+   ```
 
-	Store the resulting JSON under `tests/fixtures/spec/<region>/`. The filename must have exactly three lowercase components separated by double underscores: `<bank-code>__<spec-name>__<integer-version>.json`. The region directory and bank-code component must match the start of at least one configuration `key` (for example, `au/cba__savings__1.json` requires a key starting with `au__cba__`).
+   Store the resulting JSON under `tests/fixtures/spec/<region>/`. The filename must have exactly three lowercase components separated by double underscores: `<bank-code>__<spec-name>__<integer-version>.json`. The region directory and bank-code component must match the start of at least one configuration `key` (for example, `au/cba__savings__1.json` requires a key starting with `au__cba__`).
 
 4. Run the spec tests with `cargo test`. They check fixture naming, placement, and exact parsing behaviour.
 
-5. Email the spec file separately to weberdk@pm.me once a pull request is opened. This allows maintainers to verify accuracy ensure the parsing of your statements are not corrupted in future releases. These files are not committed to the repository in case personal information has not been properly redacted.
+5. Email the spec file separately to <weberdk@pm.me> once a pull request is opened. This allows maintainers to verify accuracy ensure the parsing of your statements are not corrupted in future releases. These files are not committed to the repository in case personal information has not been properly redacted.
 
 ## Validate your changes
 
@@ -91,6 +91,7 @@ cargo test
 uv run pytest
 uv run ruff check python scripts tests
 uv run ruff format --check python scripts tests
+npx --yes markdownlint-cli2 "**/*.md"
 cargo clippy --all-targets --all-features -- -D warnings
 cargo fmt --check
 ```

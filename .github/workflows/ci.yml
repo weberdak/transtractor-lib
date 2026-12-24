@@ -14,6 +14,18 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  markdown:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          config: .markdownlint-cli2.jsonc
+          globs: "**/*.md"
+
   test:
     strategy:
       matrix:

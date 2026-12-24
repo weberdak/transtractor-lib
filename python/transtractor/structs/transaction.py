@@ -1,8 +1,8 @@
 """Python implementation of transaction data for further processing in Python."""
 
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from datetime import date as Date
-from datetime import datetime, timezone
 
 
 @dataclass(eq=False)
@@ -38,7 +38,7 @@ class Transaction:
             # Convert milliseconds since epoch to date
             # Timestamps from the Rust core are midnight UTC; convert in UTC
             # so the calendar date is identical in every local timezone.
-            self.date = datetime.fromtimestamp(date / 1000.0, tz=timezone.utc).date()
+            self.date = datetime.fromtimestamp(date / 1000.0, tz=UTC).date()
         else:
             self.date = date
         self.date_index = date_index

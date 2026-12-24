@@ -1,0 +1,9 @@
+{
+  "gitignore": true,
+  "config": {
+    "MD013": false,
+    "MD029": {
+      "style": "ordered"
+    }
+  }
+}

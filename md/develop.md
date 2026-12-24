@@ -19,7 +19,7 @@ This guide brings together the current development, validation, and release work
 Before proceeding, ensure the following tools are installed:
 
 - [**Rust Toolchain**](https://rust-lang.org/tools/install/) — Required to compile and test the core processing engine.
-- [**Node.js**](https://nodejs.org/) — Required for TypeScript tooling and WASM package tests.
+- [**Node.js**](https://nodejs.org/) — Required for TypeScript tooling, WASM package tests, and the Markdown linter.
 - [**uv**](https://docs.astral.sh/uv/getting-started/installation/) — Used to create the Python virtual environment and install all package dependencies.
 - [**wasm-pack**](https://rustwasm.github.io/wasm-pack/installer/) — Required to build Rust WebAssembly artifacts.
 - [**VS Code**](https://code.visualstudio.com/) — Recommended IDE. Project‑specific settings are provided in `.vscode/extensions.json` and `.vscode/settings.json`.
@@ -62,6 +62,8 @@ The Transtractor repository implements a set of GitHub Actions workflows that au
 
 This workflow runs on every push or pull request targeting the main branch. It guards against regressions, enforces code quality, and surfaces useful diagnostics for ongoing improvement. It consists of the following jobs:
 
+- **markdown** — Runs `markdownlint-cli2` against all Markdown files using `.markdownlint-cli2.jsonc`. Markdown style violations fail CI.
+
 - **test** — Runs unit tests (`pytest`, `cargo test`), linting (`ruff check`, `cargo clippy`), formatting (`ruff format`, `cargo fmt`), and a Sphinx documentation build (`make html`) across all [actively supported Python versions](https://devguide.python.org/versions/) and the major operating systems (Windows, macOS, and Ubuntu). The job fails if any test fails or if linting or formatting issues are detected. These checks run only on the default architecture of GitHub‑hosted runners and do not attempt to cover all build targets published to PyPI via the *build-release.yml* workflow.
 
 - **test-wasm** — Runs WASM package checks on Ubuntu, including TypeScript linting (`eslint`) and unit tests (`vitest`).
@@ -80,7 +82,7 @@ This workflow runs on every push or pull request targeting the main branch and v
 
 ### release.yml
 
-This workflow runs whenever a new version tag is pushed to the repository. It performs a series of sequential checks designed to prevent faulty or incomplete releases from being published to [PyPI](https://pypi.org/project/transtractor/) and npm. These checks include tag validation and the full suite of tests drawn from the **ci.yml**, **build.yml**, and **audit.yml** workflows. Version parity is also enforced across `Cargo.toml`, `docs/conf.py` and `wasm/package.json`. Once all checks pass and all package artifacts have been built, the new version is published to PyPI and npm and a draft GitHub release is created.
+This workflow runs whenever a new version tag is pushed to the repository. It performs a series of sequential checks designed to prevent faulty or incomplete releases from being published to [PyPI](https://pypi.org/project/transtractor/) and npm. These checks include Markdown linting, tag validation, and the full suite of tests drawn from the **ci.yml**, **build.yml**, and **audit.yml** workflows. Version parity is also enforced across `Cargo.toml`, `docs/conf.py` and `wasm/package.json`. Once all checks pass and all package artifacts have been built, the new version is published to PyPI and npm and a draft GitHub release is created.
 
 Creating this draft release triggers the Sphinx documentation build on [**Read the Docs**](https://transtractor-lib.readthedocs.io/en/latest/), ensuring that the hosted user documentation is updated to match the newly released version.
 
@@ -157,7 +159,7 @@ uv run python scripts/render-coverage.py cov-js.xml cov-js.md JavaScript
 
 The GitHub Actions workflows treat any linting or formatting issue as a failure. To minimise friction during development, the project’s `settings.json` configures VS Code to automatically format files on save, reducing the likelihood of issues surfacing in CI.
 
-### Python
+### Python Linting and Formatting
 
 Python linting and formatting are handled by the high‑performance **Ruff** tool. Ruff’s configuration is defined in `pyproject.toml` and enforces checks for unused imports and variables, PEP 8 compliance, indentation and whitespace conventions, import ordering, modernised Python syntax, bug‑prone patterns, security‑sensitive patterns, and accidental `print` statements. Assert statements are explicitly permitted in test files, following standard Pytest conventions. Additional settings enforce maximum line length, quoting style, and indentation rules.
 
@@ -173,7 +175,17 @@ To verify that all formatting rules are satisfied:
 uv run ruff format --check python scripts tests
 ```
 
-### Rust
+### Markdown Linting
+
+Markdown formatting is handled by **markdownlint** in VS Code and enforced in CI with **markdownlint-cli2**, using the shared `.markdownlint-cli2.jsonc` configuration. The `MD029` rule requires numbered lists to increase sequentially. `MD013` is disabled to allow long prose and URLs without forced source wrapping. Ruff remains the formatter for Python files.
+
+To lint all Markdown files locally:
+
+```shell
+npx --yes markdownlint-cli2 "**/*.md"
+```
+
+### Rust Linting and Formatting
 
 Rust linting is performed using **cargo clippy** with default settings, while formatting is enforced using **cargo fmt**.
 
@@ -191,7 +203,7 @@ To assert formatting:
 cargo fmt --check
 ```
 
-### TypeScript/WASM
+### TypeScript/WASM Linting and Formatting
 
 TypeScript linting for the WASM package is handled by **ESLint**:
 
@@ -218,7 +230,7 @@ uv run python scripts/render-pyright.py pyright.json pyright-summary.md
 
 Dependency auditing validates both Python and Rust dependencies for security vulnerabilities and licences that may in conflict with the MIT licence applied to this package.
 
-### Python
+### Python Auditing
 
 Python dependency audits are performed in three phases:
 
@@ -272,7 +284,7 @@ uv run python scripts/render-pip-licenses.py pip-licenses.json pip-licenses.md
 
 Only packages with licences that have not been explicitly allowed within the script will be written to the report.
 
-### Rust
+### Rust Auditing
 
 Rust dependency auditing is split between vulnerability scanning and licence scanning, using `cargo audit` for security and `cargo deny` for licence policy checks. Both outputs are rendered into Markdown summaries.
 
@@ -302,7 +314,7 @@ Render Rust licence audit findings into Markdown:
 uv run python scripts/render-cargo-deny.py cargo-deny.json cargo-deny.md
 ```
 
-### TypeScript/WASM
+### TypeScript/WASM Auditing
 
 JavaScript dependency audits are run from the `wasm` package and target runtime dependencies only.
 
@@ -443,6 +455,7 @@ The CI/CD unit tests should catch most regressions, but it is still valuable to 
 
 ```python
 from transtractor import Parser
+
 parser = Parser()
 parser.parse("pdfs/")
 ```

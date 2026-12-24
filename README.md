@@ -71,7 +71,7 @@ The detailed [documentation](https://transtractor-lib.readthedocs.io/en/latest/)
 2. **Parse a PDF**: Extract transaction data into a `StatementData` object
 
    ```python
-   statement_data = parser.parse('statement.pdf')
+   statement_data = parser.parse("statement.pdf")
    ```
 
    The Rust engine performs all extraction and validation. `ParseError` is raised if validation fails or the statement is not recognised.
@@ -89,7 +89,7 @@ The detailed [documentation](https://transtractor-lib.readthedocs.io/en/latest/)
 3. **Write to CSV**: All CSV files are written in a fixed format
 
    ```python
-   statement_data.to_csv('statement.csv')
+   statement_data.to_csv("statement.csv")
    ```
 
    Example output:
@@ -140,35 +140,35 @@ transactions = set()
 
 # Find and extract PDFs in directory and subdirectories
 for pdf_path in sorted(pdf_directory.rglob("*.pdf")):
-   print(f"Parsing PDF: {pdf_path}")
-   statement_data = parser.parse(str(pdf_path))
-   transactions.update(statement_data.transactions)
+    print(f"Parsing PDF: {pdf_path}")
+    statement_data = parser.parse(str(pdf_path))
+    transactions.update(statement_data.transactions)
 
 # Arrange newest to oldest
 ordered_transactions = sorted(
-   transactions,
-   key=lambda transaction: (
-      transaction.date,
-      transaction.date_index,
-      transaction.account_number,
-   ),
-   reverse=True,
+    transactions,
+    key=lambda transaction: (
+        transaction.date,
+        transaction.date_index,
+        transaction.account_number,
+    ),
+    reverse=True,
 )
 
 # Write the ordered transactions to the output CSV file
 with output_csv.open("w", newline="", encoding="utf-8") as csv_file:
-   writer = csv.writer(csv_file)
-   writer.writerow(("date", "description", "amount", "balance", "account_number"))
-   for transaction in ordered_transactions:
-      writer.writerow(
+    writer = csv.writer(csv_file)
+    writer.writerow(("date", "description", "amount", "balance", "account_number"))
+    for transaction in ordered_transactions:
+        writer.writerow(
             (
-               transaction.date,
-               transaction.description,
-               transaction.amount,
-               transaction.balance,
-               transaction.account_number,
+                transaction.date,
+                transaction.description,
+                transaction.amount,
+                transaction.balance,
+                transaction.account_number,
             )
-      )
+        )
 ```
 
 ## Supported Statements
@@ -179,8 +179,8 @@ See the documentation for a current list of [supported statements](https://trans
 from transtractor import Parser
 
 parser = Parser()
-parser.load('my_config.json')
-statement_data = parser.parse('statement.pdf')
+parser.load("my_config.json")
+statement_data = parser.parse("statement.pdf")
 ```
 
 The Transtractor is still in early development and may not support the parameters or formatting patterns needed to parse your statement. It may be quicker and easier to email a redacted *layout* representation of a statement to <weberdk@pm.me>.
