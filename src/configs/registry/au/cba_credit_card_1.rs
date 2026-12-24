@@ -79,6 +79,7 @@ pub fn get_config() -> StatementConfig {
         transaction_description_x2_range: [0, 10000],
         transaction_description_exclude: vec![
             Regex::new(r"NetBank Visit.*Transaction Details").unwrap(),
+            Regex::new(r"Transactions Account.*?Transaction Details Amount \(A\$\)").unwrap(),
         ],
 
         transaction_amount_formats: vec!["format1".to_string(), "format9".to_string()],
