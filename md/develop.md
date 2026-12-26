@@ -457,7 +457,7 @@ The CI/CD unit tests should catch most regressions, but it is still valuable to 
 from transtractor import Parser
 
 parser = Parser()
-parser.parse("pdfs/")
+parser.test("pdfs/")
 ```
 
 All PDF files in this directory and its subdirectories should parse successfully.
